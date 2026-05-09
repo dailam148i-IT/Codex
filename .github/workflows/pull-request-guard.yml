@@ -1,0 +1,48 @@
+name: Pull Request Guard
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+jobs:
+  validate-template:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate PR body
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || '';
+
+            const requiredSections = [
+              'Linked issue',
+              'Session note',
+              'Acceptance evidence',
+            ];
+
+            for (const section of requiredSections) {
+              const regex = new RegExp(`## ${section}\\s+([\\s\\S]*?)(?=\\n## |$)`, 'i');
+              const match = body.match(regex);
+
+              if (!match) {
+                core.setFailed(`Missing required section: ${section}`);
+                return;
+              }
+
+              const value = match[1]
+                .replace(/<!--[\s\S]*?-->/g, '')
+                .trim();
+
+              if (!value || value.toLowerCase() === 'n/a') {
+                core.setFailed(`Section "${section}" must not be empty.`);
+                return;
+              }
+            }

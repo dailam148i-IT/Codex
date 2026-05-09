@@ -1,0 +1,40 @@
+name: Ops Digest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Summarize blockers and next actions
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+
+            const items = issues.filter((issue) => !issue.pull_request);
+            const labelsOf = (issue) => issue.labels.map((label) => typeof label === 'string' ? label : label.name);
+            const blocked = items.filter((issue) => labelsOf(issue).includes('status:blocked'));
+            const ready = items.filter((issue) => labelsOf(issue).includes('status:ready'));
+            const inProgress = items.filter((issue) => labelsOf(issue).includes('status:in-progress'));
+
+            const format = (list) =>
+              list.length
+                ? list.map((issue) => `- #${issue.number} ${issue.title}`).join('\n')
+                : '- None';
+
+            const summary = `# Ops Digest\n\n## In Progress\n${format(inProgress)}\n\n## Blocked\n${format(blocked)}\n\n## Ready Next\n${format(ready.slice(0, 5))}\n`;
+
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);

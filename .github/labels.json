@@ -1,0 +1,141 @@
+[
+  {
+    "name": "type:idea",
+    "color": "8b5cf6",
+    "description": "Raw idea before it becomes a PRD or scoped backlog item."
+  },
+  {
+    "name": "type:feature",
+    "color": "2563eb",
+    "description": "User-facing or system-facing feature work."
+  },
+  {
+    "name": "type:task",
+    "color": "0f766e",
+    "description": "Bounded execution slice for a session or implementation step."
+  },
+  {
+    "name": "type:bug",
+    "color": "dc2626",
+    "description": "Defect, regression, or broken behavior."
+  },
+  {
+    "name": "type:chore",
+    "color": "6b7280",
+    "description": "Maintenance, upkeep, or non-feature work."
+  },
+  {
+    "name": "type:status-report",
+    "color": "7c3aed",
+    "description": "Automated weekly or operational status report."
+  },
+
+  {
+    "name": "area:web",
+    "color": "0284c7",
+    "description": "Frontend app or user-facing web flows."
+  },
+  {
+    "name": "area:api",
+    "color": "0891b2",
+    "description": "Backend API, services, auth, or data orchestration."
+  },
+  {
+    "name": "area:shared",
+    "color": "0f766e",
+    "description": "Shared packages, config, schemas, or reused utilities."
+  },
+  {
+    "name": "area:docs",
+    "color": "65a30d",
+    "description": "Documentation, ADRs, PRDs, and operational guidance."
+  },
+  {
+    "name": "area:infra",
+    "color": "ca8a04",
+    "description": "Infrastructure, deployment, CI/CD, or runtime operations."
+  },
+  {
+    "name": "area:workflow",
+    "color": "7c2d12",
+    "description": "Backlog operations, agent workflow, or repository process."
+  },
+  {
+    "name": "area:unassigned",
+    "color": "94a3b8",
+    "description": "Area has not been categorized yet."
+  },
+
+  {
+    "name": "status:inbox",
+    "color": "cbd5e1",
+    "description": "Captured but not yet clarified or prioritized."
+  },
+  {
+    "name": "status:ready",
+    "color": "60a5fa",
+    "description": "Clarified and ready to be picked up."
+  },
+  {
+    "name": "status:in-progress",
+    "color": "2563eb",
+    "description": "Currently being worked on."
+  },
+  {
+    "name": "status:blocked",
+    "color": "f97316",
+    "description": "Waiting on a decision, dependency, or external input."
+  },
+  {
+    "name": "status:review",
+    "color": "a855f7",
+    "description": "Waiting on code review, QA, or acceptance."
+  },
+  {
+    "name": "status:done",
+    "color": "16a34a",
+    "description": "Completed and no longer active."
+  },
+
+  {
+    "name": "priority:low",
+    "color": "d1fae5",
+    "description": "Can wait without meaningful downside."
+  },
+  {
+    "name": "priority:medium",
+    "color": "bfdbfe",
+    "description": "Default delivery priority."
+  },
+  {
+    "name": "priority:high",
+    "color": "fde68a",
+    "description": "Should be handled soon."
+  },
+  {
+    "name": "priority:critical",
+    "color": "fecaca",
+    "description": "Needs immediate attention."
+  },
+
+  {
+    "name": "risk:unknown",
+    "color": "e5e7eb",
+    "description": "Risk has not been assessed yet."
+  },
+  {
+    "name": "risk:low",
+    "color": "bbf7d0",
+    "description": "Low chance of regressions or rollout issues."
+  },
+  {
+    "name": "risk:medium",
+    "color": "fde68a",
+    "description": "Moderate implementation or rollout risk."
+  },
+  {
+    "name": "risk:high",
+    "color": "fca5a5",
+    "description": "High regression, migration, or operational risk."
+  }
+]

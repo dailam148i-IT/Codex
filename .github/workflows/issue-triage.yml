@@ -1,0 +1,103 @@
+name: Issue Triage
+
+on:
+  issues:
+    types:
+      - opened
+      - edited
+      - reopened
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Apply default labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (issue.pull_request) {
+              return;
+            }
+
+            const currentLabels = issue.labels.map((label) =>
+              typeof label === 'string' ? label : label.name
+            );
+
+            const body = issue.body || '';
+
+            const readSection = (title) => {
+              const regex = new RegExp(`### ${title}\\s+([\\s\\S]*?)(?=\\n### |$)`, 'i');
+              const match = body.match(regex);
+              if (!match) {
+                return '';
+              }
+
+              return match[1]
+                .replace(/_No response_/gi, '')
+                .trim()
+                .split('\n')[0]
+                .trim()
+                .toLowerCase();
+            };
+
+            const hasPrefix = (prefix) =>
+              currentLabels.some((label) => label.startsWith(prefix));
+
+            const wanted = new Set(currentLabels);
+            const area = readSection('Area');
+            const priority = readSection('Priority');
+            const risk = readSection('Risk');
+            const allowedAreas = new Set(['web', 'api', 'shared', 'docs', 'infra', 'workflow']);
+            const allowedPriorities = new Set(['low', 'medium', 'high', 'critical']);
+            const allowedRisks = new Set(['low', 'medium', 'high', 'unknown']);
+
+            if (!hasPrefix('status:')) {
+              wanted.add('status:inbox');
+            }
+
+            const desiredPriority = allowedPriorities.has(priority) ? `priority:${priority}` : 'priority:medium';
+            const desiredRisk = allowedRisks.has(risk) ? `risk:${risk}` : 'risk:unknown';
+            const desiredArea = allowedAreas.has(area) ? `area:${area}` : 'area:unassigned';
+
+            for (const label of currentLabels) {
+              if (label.startsWith('priority:') || label.startsWith('risk:') || label.startsWith('area:')) {
+                wanted.delete(label);
+              }
+            }
+
+            wanted.add(desiredPriority);
+            wanted.add(desiredRisk);
+            wanted.add(desiredArea);
+
+            const missing = [...wanted].filter((label) => !currentLabels.includes(label));
+            const obsolete = currentLabels.filter((label) => {
+              if (label.startsWith('priority:') || label.startsWith('risk:') || label.startsWith('area:')) {
+                return !wanted.has(label);
+              }
+
+              return false;
+            });
+
+            if (missing.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: missing,
+              });
+            }
+
+            for (const label of obsolete) {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                name: label,
+              });
+            }

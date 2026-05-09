@@ -1,0 +1,85 @@
+name: Task
+description: Create a scoped execution item for a session or implementation slice.
+title: '[Task] '
+labels:
+  - type:task
+  - status:inbox
+body:
+  - type: markdown
+    attributes:
+      value: 'Use this form for a bounded slice of work that should fit cleanly into one or a few sessions.'
+  - type: textarea
+    id: session-goal
+    attributes:
+      label: Session goal
+      description: What should be completed in this slice?
+    validations:
+      required: true
+  - type: textarea
+    id: allowed-scope
+    attributes:
+      label: Allowed scope
+      description: Which modules, files, or systems are fair game?
+    validations:
+      required: true
+  - type: textarea
+    id: forbidden-scope
+    attributes:
+      label: Forbidden scope
+      description: What must not be changed?
+    validations:
+      required: true
+  - type: textarea
+    id: verification-commands
+    attributes:
+      label: Verification commands
+      description: What should be run or checked before handoff?
+    validations:
+      required: true
+  - type: textarea
+    id: handoff-expectation
+    attributes:
+      label: Handoff expectation
+      description: What should the next person or agent receive?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - web
+        - api
+        - shared
+        - docs
+        - infra
+        - workflow
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - medium
+        - low
+        - high
+        - critical
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - low
+        - medium
+        - high
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link issue, PRD, ADR, session note, design or file references.

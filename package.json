@@ -1,0 +1,46 @@
+{
+  "name": "fullstack-agent-template",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.12.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "audit": "pnpm audit --prod --audit-level high",
+    "db:generate": "pnpm --filter @template/api prisma:generate",
+    "db:migrate": "pnpm --filter @template/api prisma:migrate",
+    "db:studio": "pnpm --filter @template/api prisma:studio"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@vitest/coverage-v8": "^4.1.5",
+    "eslint": "^9.39.4",
+    "globals": "^15.15.0",
+    "prettier": "^3.8.3",
+    "turbo": "^2.9.10",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.11",
+    "vitest": "^4.1.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "glob": "^10.5.0",
+      "lodash": "^4.18.1",
+      "multer": "^2.1.1",
+      "picomatch": "^4.0.4",
+      "postcss": "^8.5.14",
+      "webpack": "^5.104.1"
+    }
+  }
+}

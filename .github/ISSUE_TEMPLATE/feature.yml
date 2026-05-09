@@ -1,0 +1,92 @@
+name: Feature
+description: Create an implementation-ready feature ticket from a PRD or scoped idea.
+title: '[Feature] '
+labels:
+  - type:feature
+  - status:inbox
+body:
+  - type: markdown
+    attributes:
+      value: 'Use this form when the feature is clear enough to enter the backlog.'
+  - type: textarea
+    id: business-outcome
+    attributes:
+      label: Business outcome
+      description: Why does this matter now?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included in this increment?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: What must be true for this to be done?
+    validations:
+      required: true
+  - type: textarea
+    id: data-touchpoints
+    attributes:
+      label: Data touchpoints
+      description: API, DB, queue, cache, analytics, external systems.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks
+      description: Technical or operational risks to keep visible.
+    validations:
+      required: true
+  - type: textarea
+    id: release-notes-impact
+    attributes:
+      label: Release notes impact
+      description: What should be communicated externally or internally?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - web
+        - api
+        - shared
+        - docs
+        - infra
+        - workflow
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - medium
+        - low
+        - high
+        - critical
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - medium
+        - low
+        - high
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: related-docs
+    attributes:
+      label: Related docs
+      description: Link PRD, ADR, session note, architecture or screenshots.

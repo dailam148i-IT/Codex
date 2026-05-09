@@ -1,0 +1,94 @@
+name: Idea
+description: Capture a raw idea before it becomes a PRD or backlog item.
+title: '[Idea] '
+labels:
+  - type:idea
+  - status:inbox
+body:
+  - type: markdown
+    attributes:
+      value: 'Use this form for early-stage ideas. Keep it problem-first.'
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem should this solve?
+      placeholder: Describe the real problem, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: target-user
+    attributes:
+      label: Target user
+      description: Who is this for?
+      placeholder: Primary user and usage context.
+    validations:
+      required: true
+  - type: textarea
+    id: desired-outcome
+    attributes:
+      label: Desired outcome
+      description: What outcome would make this successful?
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: Non-goals
+      description: What is explicitly out of scope?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Budget, timeline, stack, policy, compliance, or operating limits.
+    validations:
+      required: true
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions
+      description: What still needs to be clarified?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - workflow
+        - web
+        - api
+        - shared
+        - docs
+        - infra
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - medium
+        - low
+        - high
+        - critical
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - unknown
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link docs, sessions, competitors, screenshots, or external context.
